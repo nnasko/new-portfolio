@@ -165,9 +165,10 @@ export const metadata: Metadata = {
     },
   },
   icons: {
-    icon: "/alogo.png",
-    shortcut: "/alogo.png",
-    apple: "/alogo.png",
+    icon: "/a-icon.svg",
+    shortcut: "/a-icon.svg",
+    // iOS home screens do not take SVG icons, so this one is a PNG render of the same file.
+    apple: "/a-icon.png",
   },
   manifest: "/manifest.json",
 };
@@ -184,7 +185,7 @@ export default function RootLayout({
         <meta name="description" content={siteConfig.description} />
         <meta name="theme-color" content="#047857" />
         <link rel="manifest" href="/manifest.json" />
-        <link rel="icon" href="/alogo.png" />
+        <link rel="icon" href="/a-icon.svg" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

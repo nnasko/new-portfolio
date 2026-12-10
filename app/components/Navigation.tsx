@@ -39,15 +39,8 @@ const Navigation = ({
     { href: "/hire", label: "get started" },
   ];
 
-  // Home page navigation items
-  const homeNavItems = [
-    { href: "#services", label: "services" },
-    { href: "#work", label: "work" },
-    { href: "/hire", label: "get started" },
-  ];
-
   // Determine which nav items to use
-  const navItems = customNavItems || (typeof window !== 'undefined' && window.location.pathname === '/' ? homeNavItems : defaultNavItems);
+  const navItems = customNavItems || defaultNavItems;
 
   // Transform scroll position to header opacity and blur
   const headerOpacity = useTransform(scrollY, [0, 100], [1, 0.95]);

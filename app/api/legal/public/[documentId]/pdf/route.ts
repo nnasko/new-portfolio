@@ -37,7 +37,9 @@ export async function GET(
     });
 
     // Return PDF for download
-    return new NextResponse(pdfBuffer, {
+    // Copied into a plain Uint8Array: newer TypeScript and Node types no longer accept a Buffer
+    // (or any array over a shared buffer) as a response body, and the build fails on it.
+    return new NextResponse(new Uint8Array(pdfBuffer), {
       headers: {
         'Content-Type': 'application/pdf',
         'Content-Disposition': `attachment; filename="service-agreement-${document.documentNumber}.pdf"`,

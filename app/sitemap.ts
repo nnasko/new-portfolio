@@ -19,43 +19,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     {
-      url: `${baseUrl}/pricing`,
-      lastModified: currentDate,
-      changeFrequency: 'monthly' as const,
-      priority: 0.8,
-    },
-    {
       url: `${baseUrl}/cv`,
       lastModified: currentDate,
       changeFrequency: 'monthly' as const,
       priority: 0.7,
     },
-    {
-      url: `${baseUrl}/web-developer-norwich`,
-      lastModified: currentDate,
-      changeFrequency: 'weekly' as const,
-      priority: 0.95,
-    },
-    {
-      url: `${baseUrl}/about`,
-      lastModified: currentDate,
-      changeFrequency: 'monthly' as const,
-      priority: 0.9,
-    },
   ]
 
-  // Project routes - high priority for portfolio showcase
-  const projectRoutes = [
-    "surplush", 
-    "kronos",
-    "jacked",
-    "business-bank-accounts",
-  ].map((slug) => ({
-    url: `${baseUrl}/work/${slug}`,
-    lastModified: currentDate,
-    changeFrequency: "monthly" as const,
-    priority: 0.8,
-  }));
-
-  return [...routes, ...projectRoutes]
+  return routes
 } 

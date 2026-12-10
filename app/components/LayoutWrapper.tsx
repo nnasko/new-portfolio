@@ -17,6 +17,8 @@ import dynamic from 'next/dynamic';
 const ParallaxBackdrop = dynamic(() => import('./ParallaxBackdrop'), { ssr: false });
 const Navigation = dynamic(() => import('./Navigation'), { ssr: false });
 
+const STANDALONE_PAGES = new Set(['/', '/cv', '/hire']);
+
 const getTransitionDirection = (currentPath: string, previousPath: string | null) => {
   // If no previous path, default to slide in from right
   if (!previousPath) {
@@ -61,13 +63,19 @@ export function LayoutWrapper({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const prevPathnameRef = useRef<string | null>(null);
   const [isReady, setIsReady] = useState(false);
-  
-  // Check if we're on the CV page to handle special navigation
-  const isCvPage = pathname === '/cv';
 
   // Service worker registration
   useEffect(() => {
     if (typeof window !== 'undefined' && 'serviceWorker' in navigator) {
+      // The worker serves .js files cache-first. In development the chunk URLs never change,
+      // so it would keep serving old code after every edit. Skip it there, and remove any
+      // worker a previous dev session left behind.
+      if (process.env.NODE_ENV !== 'production') {
+        navigator.serviceWorker.getRegistrations().then((registrations) => {
+          registrations.forEach((registration) => registration.unregister());
+        });
+        return;
+      }
       navigator.serviceWorker
         .register('/service-worker.js')
         .then((registration) => {
@@ -98,6 +106,15 @@ export function LayoutWrapper({ children }: { children: React.ReactNode }) {
     };
   }, [pathname]);
 
+  // The home page is the 3D world: a standalone experience with its own nav and background,
+  // so it skips the site chrome (navigation, backdrop, page transitions) entirely.
+  // The transform on the animated <main> below would also break its pinned canvas.
+  // The cv and hire pages bring their own header in the same style (see SitePage), so they skip it too.
+  // Everything else (admin, invoices, payments, signing) keeps the old chrome below.
+  if (STANDALONE_PAGES.has(pathname)) {
+    return <>{children}</>;
+  }
+
   // Don't render animations until ready to prevent hydration issues
   if (!isReady) {
     return (
@@ -125,8 +142,8 @@ export function LayoutWrapper({ children }: { children: React.ReactNode }) {
           <ScrollProgress />
           <PageLoadProgress />
           <ScrollToTop />
-          {/* Global sticky navigation - above all content (except CV page which handles its own) */}
-          {!isCvPage && <Navigation variant="sticky" />}
+          {/* Global sticky navigation - above all content */}
+          <Navigation variant="sticky" />
           <div className="relative w-full">
             {/* Global background layer (behind content) */}
             <ParallaxBackdrop />

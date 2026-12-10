@@ -84,16 +84,21 @@ const nextConfig = {
           },
         ],
       },
-      {
-        // Cache static assets aggressively
-        source: '/_next/static/(.*)',
-        headers: [
-          {
-            key: 'Cache-Control',
-            value: 'public, max-age=31536000, immutable',
-          },
-        ],
-      },
+      // Cache static assets aggressively, but only in production. In development the chunk
+      // file names never change, so a year-long cache makes the browser show old code after a reload.
+      ...(process.env.NODE_ENV === 'production'
+        ? [
+            {
+              source: '/_next/static/(.*)',
+              headers: [
+                {
+                  key: 'Cache-Control',
+                  value: 'public, max-age=31536000, immutable',
+                },
+              ],
+            },
+          ]
+        : []),
       {
         // Cache static images
         source: '/:path*.png',

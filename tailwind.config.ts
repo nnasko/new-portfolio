@@ -28,6 +28,17 @@ const config: Config = {
       fontFamily: {
         sans: ["var(--font-space-grotesk)"],
       },
+      // The black sheet that rises over a 3D page when the visitor leaves it (app/world/leave.tsx).
+      // Same timing curve as the loading screen's lift, so the two read as one movement.
+      keyframes: {
+        cover: {
+          from: { transform: "translateY(100%)", borderRadius: "3rem 3rem 0 0" },
+          to: { transform: "translateY(0)", borderRadius: "0" },
+        },
+      },
+      animation: {
+        cover: "cover 650ms cubic-bezier(0.76, 0, 0.24, 1) both",
+      },
       colors: {
         brand: {
           green: "#047857",

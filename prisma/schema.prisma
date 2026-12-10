@@ -175,6 +175,17 @@ model LegalDocument {
   jurisdiction     String?            // UK, England & Wales, etc.
 }
 
+// A name a visitor has planted on a little flag at the summit of the home page's 3D world.
+model TrailFlag {
+  id        String   @id @default(cuid())
+  name      String
+  createdAt DateTime @default(now())
+  // Set by hand in the database to take a flag down without deleting the row.
+  hidden    Boolean  @default(false)
+
+  @@index([createdAt])
+}
+
 enum LegalDocumentType {
   SERVICE_AGREEMENT
   TERMS_CONDITIONS

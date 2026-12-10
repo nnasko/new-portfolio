@@ -81,7 +81,9 @@ export async function POST(request: NextRequest) {
     
     await browser.close();
     
-    return new NextResponse(pdf, {
+    // Copied into a plain Uint8Array: newer TypeScript and Node types no longer accept a Buffer
+    // (or any array over a shared buffer) as a response body, and the build fails on it.
+    return new NextResponse(new Uint8Array(pdf), {
       headers: {
         'Content-Type': 'application/pdf',
         'Content-Disposition': 'attachment; filename="atanas-kyurkchiev-cv.pdf"',

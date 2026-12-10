@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The same mark on its off-white tile, for browser tabs and home screens (a bare dark letter would vanish on a dark tab bar). -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="A.">
+  <rect width="512" height="512" rx="112" fill="#fffef8"/>
+  <g transform="translate(75.5 129.5) scale(0.6)">
+  <path fill="#0f0f0f" fill-rule="evenodd" d="M0 421 174 0h140l165 421H366l-33-85H148l-33 85H0Zm178-172h124L240 86l-62 163Z"/>
+  <circle cx="541" cy="362" r="60" fill="#1e9e5a"/>
+  </g>
+</svg>
